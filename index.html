@@ -225,11 +225,11 @@ dialog.lb img{display:block;max-width:96vw;max-height:92vh;border:3px solid #fff
       <h2>Selected work</h2>
       <p class="sub">Pick a category to see the projects.</p>
       <div class="cats">
-        <a class="cat box" href="watches.html"><div class="thumb"><img src="img/pair-watches-1.jpg" alt=""></div><h3>Watches</h3><p>1 project</p><span class="go">View projects &rarr;</span></a>
-        <a class="cat box" href="bags.html"><div class="thumb"><img src="img/pair-bags-2.jpg" alt=""></div><h3>Bags</h3><p>2 projects</p><span class="go">View projects &rarr;</span></a>
-        <a class="cat box" href="eyeglasses.html"><div class="thumb"><img src="img/pair-eyeglass-1.jpg" alt=""></div><h3>Eyeglasses</h3><p>2 projects</p><span class="go">View projects &rarr;</span></a>
-        <a class="cat box" href="fashion.html"><div class="thumb"><img src="img/pair-fashion-1.jpg" alt=""></div><h3>Fashion</h3><p>2 projects</p><span class="go">View projects &rarr;</span></a>
-        <a class="cat box" href="jewelry.html"><div class="thumb"><img src="img/pair-jewelry-1.jpg" alt=""></div><h3>Jewelry</h3><p>2 projects</p><span class="go">View projects &rarr;</span></a>
+        <a class="cat box" href="watches.html" data-prefix="pair-watches-" data-count="1"><div class="thumb"><img src="img/pair-watches-1.jpg" alt=""></div><h3>Watches</h3><p class="cnt">1 project</p><span class="go">View projects &rarr;</span></a>
+        <a class="cat box" href="bags.html" data-prefix="pair-bags-" data-count="2"><div class="thumb"><img src="img/pair-bags-2.jpg" alt=""></div><h3>Bags</h3><p class="cnt">2 projects</p><span class="go">View projects &rarr;</span></a>
+        <a class="cat box" href="eyeglasses.html" data-prefix="pair-eyeglass-" data-count="2"><div class="thumb"><img src="img/pair-eyeglass-1.jpg" alt=""></div><h3>Eyeglasses</h3><p class="cnt">2 projects</p><span class="go">View projects &rarr;</span></a>
+        <a class="cat box" href="fashion.html" data-prefix="pair-fashion-" data-count="2"><div class="thumb"><img src="img/pair-fashion-1.jpg" alt=""></div><h3>Fashion</h3><p class="cnt">2 projects</p><span class="go">View projects &rarr;</span></a>
+        <a class="cat box" href="jewelry.html" data-prefix="pair-jewelry-" data-count="2"><div class="thumb"><img src="img/pair-jewelry-1.jpg" alt=""></div><h3>Jewelry</h3><p class="cnt">2 projects</p><span class="go">View projects &rarr;</span></a>
         <a class="cat box" href="a-plus.html"><div class="thumb" style="aspect-ratio:1"><img src="img/aplus-furniture.jpg" alt="" style="object-position:center 0%"></div><h3>A+ Content</h3><p>2 pages</p><span class="go">View pages &rarr;</span></a>
       </div>
     </div>
@@ -273,6 +273,17 @@ dialog.lb img{display:block;max-width:96vw;max-height:92vh;border:3px solid #fff
   var t0=null;
   (function step(t){if(stop)return;if(!t0)t0=t||0;var k=Math.min(((t||0)-t0)/1100,1),e=1-Math.pow(1-k,3);set(92+(50-92)*e);if(k<1)requestAnimationFrame(step)})(0);
   r.addEventListener('pointerdown',function(){stop=true},{once:true});
+})();
+</script>
+<script>
+(function(){
+  if(!window.fetch)return;
+  Array.prototype.forEach.call(document.querySelectorAll('.cat[data-prefix]'),function(a){
+    var n=+a.dataset.count,p=a.querySelector('.cnt');
+    (function next(){
+      fetch('img/'+a.dataset.prefix+(n+1)+'.jpg',{method:'HEAD'}).then(function(r){if(!r.ok)return;n++;p.textContent=n+' projects';next()}).catch(function(){});
+    })();
+  });
 })();
 </script>
 </body>

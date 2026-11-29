@@ -165,7 +165,7 @@ dialog.lb img{display:block;max-width:96vw;max-height:92vh;border:3px solid #fff
 <main>
   <section style="border-top:0">
     <div class="wrap">
-      <div class="pairs"><figure class="box"><button class="zoom" type="button" aria-label="View Jewelry project 1 larger"><img src="img/pair-jewelry-1.jpg" alt="Jewelry, project 1: before (left) and after (right)" loading="lazy"></button></figure><figure class="box"><button class="zoom" type="button" aria-label="View Jewelry project 2 larger"><img src="img/pair-jewelry-2.jpg" alt="Jewelry, project 2: before (left) and after (right)" loading="lazy"></button></figure></div>
+      <div class="pairs" data-prefix="pair-jewelry-" data-count="2"><figure class="box"><button class="zoom" type="button" aria-label="View Jewelry project 1 larger"><img src="img/pair-jewelry-1.jpg" alt="Jewelry, project 1: before (left) and after (right)" loading="lazy"></button></figure><figure class="box"><button class="zoom" type="button" aria-label="View Jewelry project 2 larger"><img src="img/pair-jewelry-2.jpg" alt="Jewelry, project 2: before (left) and after (right)" loading="lazy"></button></figure></div>
     </div>
   </section>
   <section style="padding-top:0;border-top:0">
@@ -190,8 +190,22 @@ dialog.lb img{display:block;max-width:96vw;max-height:92vh;border:3px solid #fff
 (function(){
   document.getElementById('y').textContent=new Date().getFullYear();
   var dlg=document.getElementById('lb'),li=dlg.querySelector('img');
-  Array.prototype.forEach.call(document.querySelectorAll('.zoom'),function(b){b.addEventListener('click',function(){var im=b.querySelector('img');li.src=im.src;li.alt=im.alt;dlg.showModal()})});
+  function bind(b){b.addEventListener('click',function(){var im=b.querySelector('img');li.src=im.src;li.alt=im.alt;dlg.showModal()})}
+  Array.prototype.forEach.call(document.querySelectorAll('.zoom'),bind);
   dlg.addEventListener('click',function(){dlg.close()});
+  var grid=document.querySelector('.pairs');
+  if(grid&&grid.dataset.prefix&&window.fetch){
+    var n=+grid.dataset.count,name=document.querySelector('h1').textContent;
+    (function next(){
+      n++;var u='img/'+grid.dataset.prefix+n+'.jpg';
+      fetch(u,{method:'HEAD'}).then(function(r){
+        if(!r.ok)return;
+        var f=document.createElement('figure');f.className='box';
+        f.innerHTML='<button class="zoom" type="button" aria-label="View '+name+' project '+n+' larger"><img src="'+u+'" alt="'+name+', project '+n+': before (left) and after (right)" loading="lazy"></button>';
+        grid.appendChild(f);bind(f.querySelector('.zoom'));next();
+      }).catch(function(){});
+    })();
+  }
 })();
 </script>
 </body>

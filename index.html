@@ -40,7 +40,7 @@ h1{font:800 clamp(2.6rem,5.6vw,4.9rem)/1.02 var(--d);letter-spacing:-.04em}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .ba:focus-within{outline:4px solid var(--c);outline-offset:4px}
 .tag{position:absolute;top:14px;padding:5px 14px;border-radius:999px;font-weight:700;font-size:.85rem;border:2px solid var(--ink);pointer-events:none}
-.tag.l{left:14px;background:var(--c);color:#fff}.tag.r{right:14px;background:#fff;color:var(--ink)}
+.tag.l{left:14px;background:var(--c);color:#fff}.tag.r{right:14px;background:#fff;color:#000}
 .sticker{position:absolute;right:-14px;bottom:-34px;width:128px;height:128px;border-radius:50%;background:var(--c);color:#fff;border:3px solid var(--ink);display:grid;place-items:center;text-align:center;font:800 1rem/1.15 var(--d);transform:rotate(12deg);box-shadow:5px 5px 0 var(--ink)}
 
 /* marquee */
@@ -112,6 +112,43 @@ footer{padding:0 0 44px;font-weight:500}
   nav a:not(:last-child){display:none}
 }
 @media (max-width:560px){.plans{grid-template-columns:1fr}.sticker{width:104px;height:104px;font-size:.85rem}}
+
+h1{font:800 clamp(2.4rem,5vw,4rem)/1.05 var(--d);letter-spacing:-.035em}
+.pagehero{padding-top:16px;padding-bottom:72px}
+.back{display:inline-block;margin-bottom:28px;font-weight:700;color:#fff;text-decoration:none}
+.back:hover{text-decoration:underline}
+.pagehero .sub{color:#E4DCFF}
+.work.big{grid-template-columns:repeat(auto-fit,minmax(300px,440px));justify-content:start;gap:40px;margin-top:0}
+.big .tile .tag{top:14px;font-size:.8rem;padding:5px 12px}.big .tile .tag.l{left:14px}.big .tile .tag.r{right:14px}
+.big .tile .ba .bar::after{width:44px;height:44px;margin:-22px}
+.tile h3{margin:18px 0 6px;font-size:1.25rem}
+.tile p.d{opacity:.8;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700}
+.more{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.more a{background:var(--w);border:3px solid var(--ink);border-radius:999px;padding:10px 22px;font-weight:700;text-decoration:none}
+.more a:hover{background:var(--y)}
+.pg .ap{max-width:none}.pg .scroll{height:640px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:36px;margin-top:44px;align-items:start}
+.cat{display:block;text-decoration:none;color:var(--ink);background:var(--w);padding:14px;transition:transform .15s,box-shadow .15s}
+.cat:hover{transform:translate(4px,4px);box-shadow:4px 4px 0 var(--ink)}
+.thumb{position:relative;aspect-ratio:1;border-radius:14px;border:3px solid var(--ink);overflow:hidden;background:#fff}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center var(--pos,50%)}
+.thumb .b{clip-path:inset(0 50% 0 0)}
+.thumb i{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:var(--ink)}
+.cat h3{margin:16px 0 2px}
+.cat p{opacity:.75;margin:0}
+.cat .go{display:inline-block;margin-top:12px;font-weight:700}
+.cat:hover .go{text-decoration:underline}
+
+.thumb{aspect-ratio:1612/1003}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}@media (max-width:760px){.pairs{grid-template-columns:1fr}}
+.pairs figure{margin:0;padding:12px;background:var(--w)}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.zoom img{display:block;width:100%;height:auto;border-radius:12px;border:2px solid var(--ink)}
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog.lb::backdrop{background:rgba(20,16,43,.88)}
+dialog.lb img{display:block;max-width:96vw;max-height:92vh;border:3px solid #fff;border-radius:14px;cursor:zoom-out}
 </style>
 </head>
 <body>
@@ -186,19 +223,14 @@ footer{padding:0 0 44px;font-weight:500}
   <section id="work">
     <div class="wrap">
       <h2>Selected work</h2>
-      <p class="sub">Drag each slider to compare the raw studio shot with the finished image.</p>
-      <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
-      <div class="work" id="grid"></div>
-    </div>
-  </section>
-
-  <section class="aplus" id="listings">
-    <div class="wrap">
-      <h2>Listing images and A+ Content</h2>
-      <p class="sub">Full A+ Content pages built to Amazon’s guidelines. Scroll inside each frame to see the whole page.</p>
-      <div class="ap">
-        <figure class="box"><div class="scroll" tabindex="0" role="region" aria-label="A+ Content example: furniture"><img src="img/aplus-furniture.jpg" alt="A+ Content page for a nightstand" loading="lazy"></div><figcaption>Furniture</figcaption></figure>
-        <figure class="box"><div class="scroll" tabindex="0" role="region" aria-label="A+ Content example: kids outdoor"><img src="img/aplus-kids.jpg" alt="A+ Content page for a kids picnic table" loading="lazy"></div><figcaption>Kids and outdoor</figcaption></figure>
+      <p class="sub">Pick a category to see the projects.</p>
+      <div class="cats">
+        <a class="cat box" href="watches.html"><div class="thumb"><img src="img/pair-watches-1.jpg" alt=""></div><h3>Watches</h3><p>1 project</p><span class="go">View projects &rarr;</span></a>
+        <a class="cat box" href="bags.html"><div class="thumb"><img src="img/pair-bags-2.jpg" alt=""></div><h3>Bags</h3><p>2 projects</p><span class="go">View projects &rarr;</span></a>
+        <a class="cat box" href="eyeglasses.html"><div class="thumb"><img src="img/pair-eyeglass-1.jpg" alt=""></div><h3>Eyeglasses</h3><p>2 projects</p><span class="go">View projects &rarr;</span></a>
+        <a class="cat box" href="fashion.html"><div class="thumb"><img src="img/pair-fashion-1.jpg" alt=""></div><h3>Fashion</h3><p>2 projects</p><span class="go">View projects &rarr;</span></a>
+        <a class="cat box" href="jewelry.html"><div class="thumb"><img src="img/pair-jewelry-1.jpg" alt=""></div><h3>Jewelry</h3><p>2 projects</p><span class="go">View projects &rarr;</span></a>
+        <a class="cat box" href="a-plus.html"><div class="thumb" style="aspect-ratio:1"><img src="img/aplus-furniture.jpg" alt="" style="object-position:center 0%"></div><h3>A+ Content</h3><p>2 pages</p><span class="go">View pages &rarr;</span></a>
       </div>
     </div>
   </section>
@@ -223,7 +255,7 @@ footer{padding:0 0 44px;font-weight:500}
         <h2>Send one photo. See the result first.</h2>
         <p>Email a raw product photo and we’ll return a free edited sample. We reply within 24 hours.</p>
         <!-- TODO: replace with your brand email -->
-        <a class="btn" href="mailto:club97studio@gmail.com?subject=Free%20sample%20request">club97studio@gmail.com</a>
+        <a class="btn" href="mailto:hello@club97studio.com?subject=Free%20sample%20request">hello@club97studio.com</a>
       </div>
     </div>
   </section>
@@ -233,33 +265,14 @@ footer{padding:0 0 44px;font-weight:500}
 
 <script>
 (function(){
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function wire(ba){var r=ba.querySelector('input');function set(v){ba.style.setProperty('--p',v+'%');r.value=v}r.addEventListener('input',function(){set(r.value)});return set}
+  var ba=document.getElementById('ba'),r=ba.querySelector('input'),stop=false;
+  function set(v){ba.style.setProperty('--p',v+'%');r.value=v}
+  r.addEventListener('input',function(){set(r.value)});
   document.getElementById('y').textContent=new Date().getFullYear();
-
-  var hero=document.getElementById('ba'),setHero=wire(hero),stop=false;
-  if(!reduce){
-    var t0=null;
-    (function step(t){if(stop)return;if(!t0)t0=t||0;var k=Math.min(((t||0)-t0)/1100,1),e=1-Math.pow(1-k,3);setHero(92+(50-92)*e);if(k<1)requestAnimationFrame(step)})(0);
-    hero.querySelector('input').addEventListener('pointerdown',function(){stop=true},{once:true});
-  }
-
-  var items=[['watches-1','Watches','Watch'],['bags-1','Bags','Bag'],['bags-2','Bags','Bag'],['eyeglass-1','Eyeglasses','Eyeglasses'],['eyeglass-2','Eyeglasses','Eyeglasses'],['fashion-1','Fashion','Fashion model'],['fashion-2','Fashion','Kids fashion'],['jewelry-1','Jewelry','Jewelry'],['jewelry-2','Jewelry','Jewelry']];
-  var grid=document.getElementById('grid'),tiles=[];
-  items.forEach(function(it){
-    var f=document.createElement('figure');f.className='box tile';
-    f.innerHTML='<div class="ba"><img class="after" src="img/'+it[0]+'-after.jpg" alt="'+it[2]+' after editing" loading="lazy"><img class="before" src="img/'+it[0]+'-before.jpg" alt="'+it[2]+' before editing" loading="lazy"><div class="bar"></div><span class="tag l">Before</span><span class="tag r">After</span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare '+it[2]+' before and after"></div><p>'+it[2]+'</p>';
-    grid.appendChild(f);wire(f.firstChild);tiles.push([f,it[1]]);
-  });
-  var fb=document.getElementById('filters');
-  ['All','Watches','Bags','Eyeglasses','Fashion','Jewelry'].forEach(function(c,i){
-    var b=document.createElement('button');b.type='button';b.textContent=c;b.setAttribute('aria-pressed',i===0);
-    b.addEventListener('click',function(){
-      Array.prototype.forEach.call(fb.children,function(x){x.setAttribute('aria-pressed',x===b)});
-      tiles.forEach(function(t){t[0].hidden=!(c==='All'||t[1]===c)});
-    });
-    fb.appendChild(b);
-  });
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var t0=null;
+  (function step(t){if(stop)return;if(!t0)t0=t||0;var k=Math.min(((t||0)-t0)/1100,1),e=1-Math.pow(1-k,3);set(92+(50-92)*e);if(k<1)requestAnimationFrame(step)})(0);
+  r.addEventListener('pointerdown',function(){stop=true},{once:true});
 })();
 </script>
 </body>
